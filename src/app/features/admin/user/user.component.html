@@ -1,0 +1,27 @@
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Email</th>
+      <th>Name</th>
+      <th>Phone Number</th>
+      <th>Is Admin</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let user of users">
+      <td>{{user.email}}</td>
+      <td>{{user.userName}}</td>
+      <td>{{user.phoneNumber}}</td>
+      <td>{{user.isAdmin ? 'Yes' : 'No'}}</td>
+      <td>
+        <button 
+          class="btn btn-sm"
+          [ngClass]="user.isAdmin ? 'btn-danger' : 'btn-success'"
+          (click)="toggleAdmin(user)">
+          {{user.isAdmin ? 'Remove Admin' : 'Make Admin'}}
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>

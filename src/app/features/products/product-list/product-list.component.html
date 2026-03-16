@@ -1,0 +1,38 @@
+<div class="container">
+<div class="row ">
+
+  <div class="col-md-3 mb-4" *ngFor="let product of pagedProducts; let i = index">
+    <div class="card h-100">
+      <img 
+        [src]="productImages[i % productImages.length]"
+        class="card-img-top"
+        style="height:200px; object-fit:cover; cursor:pointer"
+        (click)="goToDetails(product)"
+      >
+      <div class="card-body text-center">
+        <h5>{{product.name}}</h5>
+        <p class="text-success fw-bold">{{product.price}} $</p>
+        <button class="btn btn-primary w-100" (click)="addToCart(product)">Add To Cart</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Pagination Controls -->
+<div class="d-flex justify-content-center align-items-center mt-3 gap-2">
+  <button (click)="prevPage()" [disabled]="currentPage === 1" class="btn btn-secondary">Prev</button>
+
+  <ng-container *ngFor="let page of [].constructor(totalPages); let i = index">
+    <button (click)="setPage(i + 1)" 
+            [class.btn-primary]="currentPage === i + 1" 
+            [class.btn-outline-secondary]="currentPage !== i + 1"
+            class="btn">
+      {{i + 1}}
+    </button>
+  </ng-container>
+
+  <button (click)="nextPage()" [disabled]="currentPage === totalPages" class="btn btn-secondary">Next</button>
+</div>
+
+</div>

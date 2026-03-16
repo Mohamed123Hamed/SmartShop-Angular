@@ -1,0 +1,52 @@
+<div class="card p-3">
+  <form *ngIf="!viewOnly"
+      [formGroup]="form"
+      (ngSubmit)="save()"
+      class="mb-3 d-flex gap-2">
+
+  <ng-container *ngFor="let col of columns">
+    <input formControlName="{{col}}" class="form-control" [placeholder]="col">
+  </ng-container>
+  
+  <button type="submit" class="btn btn-primary">
+    {{ form.value.id ? 'Update' : 'Add' }}
+  </button>
+
+  <button type="button" class="btn btn-secondary" (click)="form.reset()">Clear</button>
+
+</form>
+
+  <table class="table table-bordered table-striped">
+    <thead class="table-dark">
+      <tr>
+        <th *ngFor="let col of columns">{{col }}</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of pagedItems">
+        <td *ngFor="let col of columns">{{item[col]}}</td>
+        <td>
+          <button class="btn btn-sm btn-warning me-2" (click)="edit(item)" *ngIf="!viewOnly">Edit</button>
+          <button class="btn btn-sm btn-danger" (click)="delete(item.id)" >Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="d-flex justify-content-center align-items-center mt-3 gap-2">
+    <button (click)="prevPage()" [disabled]="currentPage===1" class="btn btn-secondary">Prev</button>
+
+    <ng-container *ngFor="let page of [].constructor(totalPages); let i=index">
+      <button (click)="setPage(i+1)" 
+              [class.btn-primary]="currentPage===i+1" 
+              [class.btn-outline-secondary]="currentPage!==i+1"
+              class="btn">
+        {{i+1}}
+      </button>
+    </ng-container>
+
+    <button (click)="nextPage()" [disabled]="currentPage===totalPages" class="btn btn-secondary">Next</button>
+  </div>
+
+</div>

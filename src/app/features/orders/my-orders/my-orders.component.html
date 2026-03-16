@@ -1,0 +1,13 @@
+<div class="container">
+  <h3>My Orders</h3>
+
+<div class="card mb-3" *ngFor="let o of orders">
+  <div class="card-body">
+    <p>Order Date : {{ o.orderDate }}</p>
+
+    <p>Total : {{ o.totalAmount }}</p>
+
+    <p>Status : {{ o.status }}</p>
+  </div>
+</div>
+</div>

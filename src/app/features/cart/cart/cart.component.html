@@ -1,0 +1,70 @@
+<div class="container">
+<div class=" mt-4">
+
+<h2>My Cart</h2>
+
+<table class="table">
+
+<thead>
+
+<tr>
+<th>Product</th>
+<th>Price</th>
+<th>Quantity</th>
+<th>Total</th>
+<th></th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr *ngFor="let item of cart">
+
+<td>{{item.name}}</td>
+
+<td>{{item.price}}</td>
+
+<td>
+
+<button class="btn btn-sm btn-danger"
+(click)="decrease(item)">-</button>
+
+{{item.quantity}}
+
+<button class="btn btn-sm btn-success"
+(click)="increase(item)">+</button>
+
+</td>
+
+<td>{{item.price * item.quantity}}</td>
+
+<td>
+
+<button class="btn btn-danger"
+(click)="remove(item.id)">
+
+Remove
+
+</button>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+<h4>Total : {{total}} $</h4>
+
+</div>
+
+<button
+routerLink="/checkout"
+class="btn btn-success">
+
+Checkout
+
+</button>
+</div>

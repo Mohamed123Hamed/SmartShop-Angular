@@ -1,0 +1,26 @@
+<div class="container mt-4" *ngIf="product">
+
+  <button class="btn btn-secondary mb-3" (click)="goBack()">← Back to Products</button>
+
+  <div class="row">
+
+    <div class="col-md-6">
+      <div class="border mb-2">
+        <img [src]="selectedImage" class="img-fluid" style="height:400px; object-fit:cover;">
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <h2>{{product.name}}</h2>
+      <h2>Available Quantity:{{product.stockQuantity}}</h2>
+      <h4 class="text-success mb-3">{{product.price}} $</h4>
+      <p>{{product.description || '    Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsum incidunt dolorem delectus recusandae architecto natus deleniti! Fuga voluptas atque aliquam ut, dolore placeat optio accusantium laudantium eveniet illo consequuntur repellat.'}}</p>
+
+      <button class="btn btn-primary w-100" (click)="addToCart(product)">
+        Add To Cart
+      </button>
+    </div>
+
+  </div>
+
+</div>

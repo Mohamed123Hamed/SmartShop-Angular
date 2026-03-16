@@ -1,0 +1,36 @@
+.dashboard-card{
+cursor:pointer;
+transition:0.3s;
+}
+
+
+.dashboard-card:hover{
+transform:scale(1.05);
+background:#f8f9fa;
+}
+
+
+.dashboard-hero{
+height:350px;
+border-radius:12px;
+background-image: url('https://images.unsplash.com/photo-1607082349566-187342175e2f');
+background-size:cover;
+background-position:center;
+position:relative;
+overflow:hidden;
+}
+
+.dashboard-hero::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.5);
+}
+
+.dashboard-hero div{
+position:relative;
+z-index:2;
+}

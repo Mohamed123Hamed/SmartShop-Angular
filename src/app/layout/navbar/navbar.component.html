@@ -1,0 +1,38 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/">SmartShop</a>
+
+    <div class="d-flex">
+      <a routerLink="/products" class="btn btn-outline-light me-2">
+        Products
+      </a>
+
+      <a routerLink="/cart" class="btn btn-outline-light me-2"> Cart </a>
+
+      <a routerLink="/my-orders" class="btn btn-outline-light me-2">
+        My Orders
+      </a>
+
+      <!-- Links for guests -->
+      <a *ngIf="!loggedIn" routerLink="/login" class="btn btn-warning me-2">
+        Login
+      </a>
+
+      <a *ngIf="!loggedIn" routerLink="/register" class="btn btn-success">
+        Register
+      </a>
+
+      <a
+        *ngIf="loggedIn && isAdmin"
+        routerLink="/dashboard"
+        class="btn btn-info me-2"
+      >
+        Dashboard
+      </a>
+
+      <button *ngIf="loggedIn" class="btn btn-danger" (click)="logout()">
+        Logout
+      </button>
+    </div>
+  </div>
+</nav>

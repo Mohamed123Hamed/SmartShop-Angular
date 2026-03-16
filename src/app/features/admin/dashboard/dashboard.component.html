@@ -1,0 +1,81 @@
+<div class="d-flex ">
+  <!-- Sidebar -->
+  <div class="bg-dark text-light p-3" style="width: 280px; min-height: 100vh">
+    <h4 class="mb-4">
+      <a routerLink="/dashboard" class="text-light text-decoration-none">
+        📂 Admin Menu
+      </a>
+    </h4>
+
+    <ul class="list-unstyled">
+
+            <li class="mb-3">
+        <a
+          routerLink="/dashboard/users"
+          class="text-light text-decoration-none"
+        >
+          🗂 users
+        </a>
+      </li>
+
+      <li class="mb-3">
+        <a
+          routerLink="/dashboard/main-categories"
+          class="text-light text-decoration-none"
+        >
+          🗂 Main Categories
+        </a>
+      </li>
+
+      <li class="mb-3">
+        <a
+          routerLink="/dashboard/categories"
+          class="text-light text-decoration-none"
+        >
+          📂 Categories
+        </a>
+      </li>
+
+      <li class="mb-3">
+        <a
+          routerLink="/dashboard/products"
+          class="text-light text-decoration-none"
+        >
+          📦 Products
+        </a>
+      </li>
+
+      <li class="mb-3">
+        <a
+          routerLink="/dashboard/orders"
+          class="text-light text-decoration-none"
+        >
+          🧾 Orders
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+
+  <div class="flex-fill p-4">
+    <h2 class="mb-4">Dashboard</h2>
+
+    <div *ngIf="isDashboardHome()">
+      <div
+        class="dashboard-hero text-center text-white d-flex align-items-center justify-content-center"
+      >
+        <div>
+          <h1 class="mb-3">Welcome to SmartShop Admin</h1>
+          <p class="lead">
+            Manage products, categories and orders بسهولة من هنا
+          </p>
+        </div>
+      </div>
+
+      <hr class="my-4" />
+    </div>
+
+    <router-outlet></router-outlet>
+  </div>
+</div>
